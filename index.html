@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compiler Construction Lab Manual — Ayesha Qaisar</title><meta name="description" content="Compiler Construction Lab Manual — interactive demo by Ayesha Qaisar, Web Developer, Researcher and Mentor. Sample data is labelled as sample data.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#F8EDE5;color:#1D2227;line-height:1.6}
+a{color:#172333}header{position:sticky;top:0;z-index:10;background:rgba(248,237,229,.94);backdrop-filter:blur(10px);border-bottom:1px solid #E8CFC0}
+.nav{max-width:1120px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:800;color:#172333}.brand span{display:block;font-size:.82rem;font-weight:600;color:#6b5a52}
+.nav a.btn,.btn{display:inline-block;background:#172333;color:#fff!important;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:700;border:0;cursor:pointer}
+.btn.alt{background:#E8CFC0;color:#172333!important}.btn:hover{opacity:.9}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}
+.hero{background:linear-gradient(135deg,#172333,#1D2227 55%,#5a4036);color:#F8EDE5;border-radius:28px;padding:42px 36px;box-shadow:0 20px 50px rgba(23,35,51,.22)}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;color:#E8CFC0;font-weight:800}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:.4rem 0}h2{color:#172333;margin-top:0}h3{color:#172333}
+.lead{max-width:760px;font-size:1.08rem;color:#f3e2d6}.pill{display:inline-block;background:#E8CFC0;color:#172333;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:700;margin:4px 4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:22px 0}
+.card{background:#fff;border:1px solid #E8CFC0;border-radius:20px;padding:22px;box-shadow:0 8px 28px rgba(29,34,39,.06)}
+label{font-weight:700;display:block;margin:14px 0 4px}input[type=range]{width:100%}input[type=text],input[type=password],textarea,select{width:100%;padding:12px;border:1px solid #D9B8A5;border-radius:12px;font:inherit;background:#fff}
+pre{background:#172333;color:#F8EDE5;padding:16px;border-radius:14px;overflow:auto;font-size:.88rem;line-height:1.55}
+code{font-family:ui-monospace,Consolas,monospace}.result{background:#F8EDE5;border:1px dashed #D9B8A5;border-radius:14px;padding:16px;margin-top:14px}
+.big{font-size:2rem;font-weight:850;color:#172333}.muted{color:#6b5a52;font-size:.92rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{padding:9px 14px;border-radius:999px;border:1px solid #D9B8A5;background:#fff;cursor:pointer;font-weight:700}.tab.on{background:#172333;color:#fff}
+canvas{width:100%;height:auto;background:#fff;border:1px solid #E8CFC0;border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:8px;border-bottom:1px solid #F0DDD1;text-align:left}
+.meter{height:14px;background:#F0DDD1;border-radius:999px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c0392b,#e67e22,#27ae60);transition:width .3s}
+footer{background:#172333;color:#F8EDE5;padding:36px 20px;text-align:center}footer a{color:#E8CFC0}
+.note{font-size:.85rem;background:#fff7f1;border-left:4px solid #D9B8A5;padding:12px 14px;border-radius:8px}
+@media(max-width:640px){.hero{padding:28px 20px}}
+</style></head><body>
+<header><div class="nav"><div class="brand">Ayesha Qaisar<span>Web Developer, Researcher, Mentor</span></div>
+<nav><a class="btn alt" href="https://ayeshaqaisar.aychstx.workers.dev">Visit Website</a> <a class="btn" href="mailto:aychstx@gmail.com">Contact</a></nav></div></header>
+<main class="wrap"><section class="hero"><div class="eyebrow">Computer Science · Interactive Lab Manual</div><h1>Compiler Construction Lab Manual</h1><p class="lead">See how a compiler reads code: edit the source, run the lexer to produce tokens, and inspect the structure the parser builds.</p>
+<div><span class="pill">Lexer</span><span class="pill">Parser</span><span class="pill">Tokeniser</span><span class="pill">Hands-On Lab</span></div>
+<p style="margin-top:20px"><a class="btn alt" href="#demo">Try the Interactive Demo</a></p></section>
+
+<section id="demo" class="card"><h2>Compiler Pipeline</h2><div class="tabs" id="phases"></div><p id="pdesc" class="note"></p>
+<label>Source code (edit me)</label><textarea id="src" rows="4">total = price * quantity + 50;
+if (total &gt; 1000) { discount = total * 0.1; }</textarea>
+<p><button class="btn" id="run">Tokenise &amp; Parse</button></p></section>
+<section class="grid"><div class="card"><h2>Lexer Output — Tokens</h2><div style="overflow:auto;max-height:420px"><table><thead><tr><th>#</th><th>Token</th><th>Type</th></tr></thead><tbody id="toks"></tbody></table></div></div>
+<div class="card"><h2>Parser Output — Structure</h2><pre><code id="ast">Press “Tokenise &amp; Parse”.</code></pre>
+<h3>Reading the result</h3><ul><li>The <strong>lexer</strong> groups characters into tokens.</li><li>The <strong>parser</strong> checks grammar and builds structure.</li><li>Later phases check meaning and generate code.</li></ul></div></section>
+
+<section class="card" style="margin-top:22px"><h2>About This Demo</h2>
+<p>This is a free, browser-based demonstration version of a portfolio project by <strong>Ayesha Qaisar — Web Developer, Researcher, Mentor</strong>. It reflects her full-stack web development approach: clear interface design, interactive logic, and educational structure in one polished experience. All datasets, messages and examples shown here are <strong>sample data for learning purposes</strong> unless otherwise stated — no real student, client or event results are claimed.</p>
+<p><a class="btn" href="https://ayeshaqaisar.aychstx.workers.dev">Explore Ayesha Qaisar's Website</a> <a class="btn alt" href="mailto:aychstx@gmail.com">aychstx@gmail.com</a></p></section>
+</main><footer><strong>Ayesha Qaisar — Web Developer, Researcher, Mentor</strong><br>
+<a href="https://ayeshaqaisar.aychstx.workers.dev">ayeshaqaisar.aychstx.workers.dev</a> · <a href="mailto:aychstx@gmail.com">aychstx@gmail.com</a>
+<p class="muted" style="color:#cbb8ab">Interactive demo · Sample data labelled · Built as a single-file web experience</p></footer>
+<script>
+const P=[["1 · Lexical Analysis","The lexer scans characters and groups them into tokens: identifiers, numbers, operators and punctuation."],
+["2 · Syntax Analysis","The parser checks token order against the grammar and builds a tree structure."],
+["3 · Semantic Analysis","Meaning is checked: declared variables, compatible types and valid operations."],
+["4 · Code Generation","The verified structure is translated into target code the machine can run."]];
+let ph=document.getElementById('phases');
+P.forEach((p,i)=>{let b=document.createElement('button');b.className='tab'+(i?'':' on');b.textContent=p[0];
+b.onclick=()=>{document.querySelectorAll('#phases .tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');pdesc.textContent=p[1]};ph.appendChild(b)});
+pdesc.textContent=P[0][1];
+function type(t){if(/^(if|else|while|for|return|int|float|print)$/.test(t))return'KEYWORD';
+if(/^[A-Za-z_][A-Za-z0-9_]*$/.test(t))return'IDENTIFIER';if(/^[0-9]+(\.[0-9]+)?$/.test(t))return'NUMBER';
+if(/^(==|!=|>=|<=|>|<|=|\+|-|\*|\/)$/.test(t))return'OPERATOR';return'PUNCTUATION'}
+function runDemo(){let code=src.value;let tokens=code.match(/[A-Za-z_][A-Za-z0-9_]*|[0-9]+(?:\.[0-9]+)?|==|!=|>=|<=|[=+\-*\/%<>;(){},]/g)||[];
+toks.innerHTML=tokens.map((t,i)=>'<tr><td>'+(i+1)+'</td><td><code>'+t.replace(/</g,'&lt;')+'</code></td><td>'+type(t)+'</td></tr>').join('');
+let lines=code.split(';').map(s=>s.trim()).filter(Boolean);
+ast.textContent='Program\n'+lines.map((l,i)=>{
+ let m=l.match(/^([A-Za-z_]\w*)\s*=\s*(.+)$/s);
+ if(m)return '├── Assignment\n│   ├── Target: '+m[1]+'\n│   └── Expression: '+m[2].replace(/\s+/g,' ');
+ if(/^if\b/.test(l))return '├── IfStatement\n│   └── '+l.replace(/\s+/g,' ');
+ return '├── Statement: '+l.replace(/\s+/g,' ')}).join('\n')+'\n└── End  ('+tokens.length+' tokens)'}
+run.onclick=runDemo;runDemo();
+</script></body></html>
